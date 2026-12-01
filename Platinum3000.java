@@ -1,0 +1,196 @@
+import java.util.Scanner;
+public class Platinum3000 {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int nmenu = -1, quantidade = 0;
+        String[] nome = new String[100];
+        String[] plataforma = new String[100];
+        double[] horas = new double[100];
+        int[] totalConquistas = new int[100];
+        int[] conquistasObtidas = new int[100];
+        String ver;
+
+        while (nmenu != 0) {
+            System.out.println();
+            System.out.println("+==========================================+");
+            System.out.println("|              PLATINUM 3000               |");
+            System.out.println("|          CENTRAL DE CONQUISTAS           |");
+            System.out.println("+==========================================+");
+            System.out.println("  Jogos cadastrados: " + quantidade + "/100");
+            System.out.println("--------------------------------------------");
+            System.out.println("  1 - Cadastrar jogo    5 - Estatisticas");
+            System.out.println("  2 - Listar jogos      6 - Proximo alvo");
+            System.out.println("  3 - Editar jogo       7 - Ranking");
+            System.out.println("  4 - Excluir jogo      0 - Sair");
+            System.out.println("--------------------------------------------");
+            System.out.print("  Digite sua opcao: ");
+            nmenu = entrada.nextInt();
+            switch (nmenu) {
+                case 1:
+                do{
+                    if (quantidade == 100) {
+                        System.out.println("Biblioteca cheia!");
+                    } else {
+                        entrada.nextLine();
+                        System.out.println("\n===== CADASTRO DE JOGO =====");
+                        System.out.print("Nome do jogo: ");
+                        nome[quantidade] = entrada.nextLine();
+                        System.out.print("Plataforma: ");
+                        plataforma[quantidade] = entrada.nextLine();
+                        System.out.print("Horas jogadas: ");
+                        horas[quantidade] = entrada.nextDouble();
+                        System.out.print("Total de conquistas: ");
+                        totalConquistas[quantidade] = entrada.nextInt();
+                        System.out.print("Conquistas obtidas: ");
+                        conquistasObtidas[quantidade] = entrada.nextInt();
+
+                        if (horas[quantidade] < 0 || totalConquistas[quantidade] <= 0 ||
+                            conquistasObtidas[quantidade] < 0 ||
+                            conquistasObtidas[quantidade] > totalConquistas[quantidade]) {
+                            System.out.println("Dados invalidos. Cadastro cancelado.");
+                        } else {
+                            quantidade++;
+                            System.out.println("[OK] CADASTRO CONCLUIDO!");
+                        }
+                    }
+                    System.out.println("Digite (S) para continuar a cadastrar ou (N) para finalizar cadastro: ");
+                    ver = entrada.next().toUpperCase();
+                }while(("S".equals(ver)));
+                    
+                    break;
+
+                case 2:
+                    do{
+                            System.out.println("\n========== LISTA DE JOGOS ==========");
+                        if (quantidade == 0) {
+                            System.out.println("Nenhum jogo cadastrado.");
+                        }
+                        for (int i = 0; i < quantidade; i++) {
+                            double progresso = conquistasObtidas[i] * 100.0 / totalConquistas[i];
+                            int restante = totalConquistas[i] - conquistasObtidas[i];
+                            int barra = conquistasObtidas[i] * 20 / totalConquistas[i];
+                            System.out.println("\n[" + (i + 1) + "] " + nome[i]);
+                            System.out.println("Plataforma: " + plataforma[i]);
+                            
+                            System.out.printf("Horas jogadas: %.0f%n", horas[i] , "horas");
+                            System.out.println("Conquistas: " + conquistasObtidas[i] + "/" + totalConquistas[i]);
+                            System.out.print("Progresso: [");
+                            for (int j = 0; j < 20; j++) {
+                                if (j < barra) {
+                                    System.out.print("#");
+                                } else {
+                                    System.out.print("-");
+                                }
+                            }
+                            System.out.printf("] %.2f%%%n", progresso);
+                            System.out.println("Conquistas restantes: " + restante);
+                            if (restante == 0) {
+                                System.out.println("*** PARABENS! JOGO 100% CONCLUIDO! ***");
+                            }
+                            System.out.println("--------------------------------------------");
+                        }
+                        System.out.println("Digite (S) para continuar a ver a lista de jogos ou (N) para sair: ");
+                        ver = entrada.next().toUpperCase();
+                    }while(("S".equals(ver)));
+                    break;
+
+                case 3:
+                    do{
+                            System.out.println("\n===== EDITAR JOGO =====");
+                        if (quantidade == 0) {
+                            System.out.println("Nenhum jogo cadastrado.");
+                        } else {
+                            for (int i = 0; i < quantidade; i++) {
+                                System.out.println((i + 1) + " - " + nome[i]);
+                            }
+                            System.out.print("Numero do jogo: ");
+                            int posicao = entrada.nextInt() - 1;
+                            if (posicao < 0 || posicao >= quantidade) {
+                                System.out.println("Jogo inexistente.");
+                            } else {
+                                entrada.nextLine();
+                                System.out.print("Novo nome: ");
+                                String novoNome = entrada.nextLine();
+                                System.out.print("Nova plataforma: ");
+                                String novaPlataforma = entrada.nextLine();
+                                System.out.print("Horas jogadas: ");
+                                double novasHoras = entrada.nextDouble();
+                                System.out.print("Total de conquistas: ");
+                                int novoTotal = entrada.nextInt();
+                                System.out.print("Conquistas obtidas: ");
+                                int novasObtidas = entrada.nextInt();
+                                if (novasHoras < 0 || novoTotal <= 0 || novasObtidas < 0 || novasObtidas > novoTotal) {
+                                    System.out.println("Dados invalidos. Edicao cancelada.");
+                                } else {
+                                    nome[posicao] = novoNome;
+                                    plataforma[posicao] = novaPlataforma;
+                                    horas[posicao] = novasHoras;
+                                    totalConquistas[posicao] = novoTotal;
+                                    conquistasObtidas[posicao] = novasObtidas;
+                                    System.out.println("[OK] Jogo atualizado!");
+                                }
+                            }
+                        }
+                        System.out.println("Digite (S) para continuar a editar lista de jogos ou (N) para sair: ");
+                        ver = entrada.next().toUpperCase();
+                    }while(("S".equals(ver)));
+                    break;
+
+                case 4:
+                    do{
+                            System.out.println("\n===== EXCLUIR JOGO =====");
+                        if (quantidade == 0) {
+                            System.out.println("Nenhum jogo cadastrado.");
+                        } else {
+                            for (int i = 0; i < quantidade; i++) {
+                                System.out.println((i + 1) + " - " + nome[i]);
+                            }
+                            System.out.print("Numero do jogo: ");
+                            int excluir = entrada.nextInt() - 1;
+                            if (excluir < 0 || excluir >= quantidade) {
+                                System.out.println("Jogo inexistente.");
+                            } else {
+                                for (int i = excluir; i < quantidade - 1; i++) {
+                                    nome[i] = nome[i + 1];
+                                    plataforma[i] = plataforma[i + 1];
+                                    horas[i] = horas[i + 1];
+                                    totalConquistas[i] = totalConquistas[i + 1];
+                                    conquistasObtidas[i] = conquistasObtidas[i + 1];
+                                }
+                                quantidade--;
+                                System.out.println("[OK] Jogo excluido!");
+                            }
+                        }
+                        System.out.println("Digite (S) para continuar a excluir jogo ou (N) para sair: ");
+                        ver = entrada.next().toUpperCase();
+                    }while(("S".equals(ver)));
+                    break;
+
+                case 5:
+                    System.out.println("\n========== ESTATISTICAS ==========");
+                    break;
+
+                case 6:
+                    System.out.println("\n===== PROXIMO ALVO =====");
+                
+                    break;
+
+                case 7:
+                    System.out.println("\n========== RANKING ==========");
+                    break;
+                case 0:
+                    System.out.println("Programa encerrado.");
+                    break;
+                default:
+                    System.out.println("Opcao invalida!");
+                    break;
+            }
+        }
+        entrada.close();
+    }
+}
+//29/11//2026 commit feito
+//30/11/2026 verificação dentro dos cases. Ronaldykk.
+
+
+
