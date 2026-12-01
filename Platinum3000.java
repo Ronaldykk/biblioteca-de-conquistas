@@ -9,7 +9,7 @@ public class Platinum3000 {
         int[] totalConquistas = new int[100];
         int[] conquistasObtidas = new int[100];
         String ver;
-
+        
         while (nmenu != 0) {
             System.out.println();
             System.out.println("+==========================================+");
@@ -19,9 +19,9 @@ public class Platinum3000 {
             System.out.println("  Jogos cadastrados: " + quantidade + "/100");
             System.out.println("--------------------------------------------");
             System.out.println("  1 - Cadastrar jogo    5 - Estatisticas");
-            System.out.println("  2 - Listar jogos      6 - Proximo alvo");
-            System.out.println("  3 - Editar jogo       7 - Ranking");
-            System.out.println("  4 - Excluir jogo      0 - Sair");
+            System.out.println("  2 - Listar jogos      6 - Ranking");
+            System.out.println("  3 - Editar jogo       0 - Sair");
+            System.out.println("  4 - Excluir jogo      ");
             System.out.println("--------------------------------------------");
             System.out.print("  Digite sua opcao: ");
             nmenu = entrada.nextInt();
@@ -36,14 +36,14 @@ public class Platinum3000 {
                         System.out.print("Nome do jogo: ");
                         nome[quantidade] = entrada.nextLine();
                         System.out.print("Plataforma: ");
-                        plataforma[quantidade] = entrada.nextLine();
+                        plataforma[quantidade] = entrada.nextLine();                        
                         System.out.print("Horas jogadas: ");
                         horas[quantidade] = entrada.nextDouble();
                         System.out.print("Total de conquistas: ");
                         totalConquistas[quantidade] = entrada.nextInt();
                         System.out.print("Conquistas obtidas: ");
                         conquistasObtidas[quantidade] = entrada.nextInt();
-
+                        
                         if (horas[quantidade] < 0 || totalConquistas[quantidade] <= 0 ||
                             conquistasObtidas[quantidade] < 0 ||
                             conquistasObtidas[quantidade] > totalConquistas[quantidade]) {
@@ -171,12 +171,64 @@ public class Platinum3000 {
                     break;
 
                 case 6:
-                    System.out.println("\n===== PROXIMO ALVO =====");
-                
-                    break;
+                    do{
+                        System.out.println("\n========== RANKING HORAS ==========");
+                        if (quantidade == 0) {
+                            System.out.println("Nenhum jogo cadastrado.");
+                        } else {
+                            String[] nomeAux = new String[quantidade];
+                            String[] platAux = new String[quantidade];
+                            double[] horasAux = new double[quantidade];
+                            int[] obtidasAux = new int[quantidade];
+                            int[] totalAux = new int[quantidade];
 
-                case 7:
-                    System.out.println("\n========== RANKING ==========");
+                            for (int i = 0; i < quantidade; i++) {
+                                nomeAux[i] = nome[i];
+                                platAux[i] = plataforma[i];
+                                horasAux[i] = horas[i];
+                                obtidasAux[i] = conquistasObtidas[i];
+                                totalAux[i] = totalConquistas[i];
+                            }
+
+                            for (int i = 0; i < quantidade - 1; i++) {
+                                for (int j = 0; j < quantidade - 1 - i; j++) {
+                                    if (horasAux[j] < horasAux[j + 1]) {
+                                        double tempHoras = horasAux[j];
+                                        horasAux[j] = horasAux[j + 1];
+                                        horasAux[j + 1] = tempHoras;
+
+                                        String tempNome = nomeAux[j];
+                                        nomeAux[j] = nomeAux[j + 1];
+                                        nomeAux[j + 1] = tempNome;
+
+                                        String tempPlat = platAux[j];
+                                        platAux[j] = platAux[j + 1];
+                                        platAux[j + 1] = tempPlat;
+
+                                        int tempObt = obtidasAux[j];
+                                        obtidasAux[j] = obtidasAux[j + 1];
+                                        obtidasAux[j + 1] = tempObt;
+
+                                        int tempTot = totalAux[j];
+                                        totalAux[j] = totalAux[j + 1];
+                                        totalAux[j + 1] = tempTot;
+                                    }
+                                }
+                            }
+
+                            for (int i = 0; i < quantidade; i++) {
+                                double percConquistas = obtidasAux[i] * 100.0 / totalAux[i];
+                                System.out.printf("%d. %s (%s)%n", (i + 1), nomeAux[i], platAux[i]);
+                                System.out.printf("   Horas jogadas: %.2f h%n", horasAux[i]);
+                                System.out.printf("   Conquistas: %d/%d (%.1f%%)%n",
+                                obtidasAux[i], totalAux[i], percConquistas);
+                                System.out.println("--------------------------------------------");
+                            }
+                        }
+                    System.out.println("Digite (S) para continuar a ver o ranking ou (N) para sair: ");
+                    ver = entrada.next().toUpperCase();    
+                    }while(("S".equals(ver)));
+                    
                     break;
                 case 0:
                     System.out.println("Programa encerrado.");
@@ -189,8 +241,7 @@ public class Platinum3000 {
         entrada.close();
     }
 }
-//29/11//2026 commit feito
-//30/11/2026 verificação dentro dos cases. Ronaldykk.
+
 
 
 
