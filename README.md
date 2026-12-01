@@ -1,5 +1,9 @@
 ﻿# PLATINUM300/Biblioteca de Conquistas
- Projeto desenvolvido em Java utilizando vetores e estrutura de repetição, denominado para projeto da Faculdade PucGO (AED-1/Algoritmo/Lucilia)
+ Ronaldy
+ Pablo
+ Ana Caroline
+ João Lucas
+ Projeto desenvolvido em Java utilizando vetores e estrutura de repetição, desenvolvido como projeto para a Faculdade Puc-GO (AED-1/Algoritmo/Lucilia)
  
 ### Funcionalidades
 1. **Cadastrar jogo:** registra nome, plataforma, horas jogadas e conquistas.
