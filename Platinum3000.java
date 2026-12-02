@@ -2,7 +2,7 @@ import java.util.Scanner;
 public class Platinum3000 {
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
-        int nmenu = -1, quantidade = 0;
+        int nmenu = -1, quantidade = 0, totalHora = 0, totalConquistasTodos = 0, totalConquistasObtidos = 0;    ;
         String[] nome = new String[100];
         String[] plataforma = new String[100];
         double[] horas = new double[100];
@@ -49,6 +49,9 @@ public class Platinum3000 {
                             conquistasObtidas[quantidade] > totalConquistas[quantidade]) {
                             System.out.println("Dados invalidos. Cadastro cancelado.");
                         } else {
+                            totalConquistasTodos += totalConquistas[quantidade];
+                            totalHora += horas[quantidade];
+                            totalConquistasObtidos += conquistasObtidas[quantidade];
                             quantidade++;
                             System.out.println("[OK] CADASTRO CONCLUIDO!");
                         }
@@ -168,6 +171,11 @@ public class Platinum3000 {
 
                 case 5:
                     System.out.println("\n========== ESTATISTICAS ==========");
+                    System.out.println("Total de horas jogadas: " + totalHora);
+                    System.out.println("Total de conquistas de todos os jogos: " + totalConquistasTodos);
+                    System.out.println("Total de conquistas obtidas: " + totalConquistasObtidos);
+
+                    
                     break;
 
                 case 6:
