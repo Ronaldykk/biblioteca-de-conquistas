@@ -1,4 +1,5 @@
 package CodigoTxt;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Formatter;
@@ -85,23 +86,30 @@ public class Plat3000 {
                             nome[quantidade] = entrada.nextLine();
                             System.out.print("Plataforma: ");
                             plataforma[quantidade] = entrada.nextLine();
+                            
                             System.out.print("Horas jogadas: ");
                             horas[quantidade] = entrada.nextDouble();
+                            while (horas[quantidade] < 0) {
+                                System.out.print("Valor invalido. Digite novamente: ");
+                                horas[quantidade] = entrada.nextDouble();
+                            }
+
                             System.out.print("Total de conquistas: ");
                             totalConquistas[quantidade] = entrada.nextInt();
+                            while (totalConquistas[quantidade] <= 0) {
+                                System.out.print("Valor invalido. Digite novamente: ");
+                                totalConquistas[quantidade] = entrada.nextInt();
+                            }
+
                             System.out.print("Conquistas obtidas: ");
                             conquistasObtidas[quantidade] = entrada.nextInt();
+                            while (conquistasObtidas[quantidade] < 0 || conquistasObtidas[quantidade] > totalConquistas[quantidade]) {
+                                System.out.print("Valor invalido. Digite  novamente (0 a " + totalConquistas[quantidade] + "): ");
+                                conquistasObtidas[quantidade] = entrada.nextInt();
+                            }
 
-                            if (horas[quantidade] < 0 ||
-                                totalConquistas[quantidade] <= 0 ||
-                                conquistasObtidas[quantidade] < 0 ||
-                                conquistasObtidas[quantidade] > totalConquistas[quantidade]) {
-                                System.out.println("Dados invalidos. Cadastro cancelado.");
-                            }
-                            else {
-                                quantidade++;
-                                System.out.println("[OK] CADASTRO CONCLUIDO!");
-                            }
+                            quantidade++;
+                            System.out.println("[OK] CADASTRO CONCLUIDO!");
                         }
                         System.out.println("Digite (S) para continuar a cadastrar ou (N) para finalizar cadastro: ");
                         ver = entrada.next().toUpperCase();
@@ -166,25 +174,34 @@ public class Plat3000 {
                                 String novoNome = entrada.nextLine();
                                 System.out.print("Nova plataforma: ");
                                 String novaPlataforma = entrada.nextLine();
+                                
                                 System.out.print("Horas jogadas: ");
                                 double novasHoras = entrada.nextDouble();
+                                while (novasHoras < 0) {
+                                    System.out.print("Valor invalido. Digite  novamente: ");
+                                    novasHoras = entrada.nextDouble();
+                                }
+
                                 System.out.print("Total de conquistas: ");
                                 int novoTotal = entrada.nextInt();
+                                while (novoTotal <= 0) {
+                                    System.out.print("Valor invalido. Digite novamente : ");
+                                    novoTotal = entrada.nextInt();
+                                }
+
                                 System.out.print("Conquistas obtidas: ");
                                 int novasObtidas = entrada.nextInt();
+                                while (novasObtidas < 0 || novasObtidas > novoTotal) {
+                                    System.out.print("Valor invalido. Digite  novamente de (0 a " + novoTotal + "): ");
+                                    novasObtidas = entrada.nextInt();
+                                }
 
-                                if (novasHoras < 0 || novoTotal <= 0 ||
-                                    novasObtidas < 0 || novasObtidas > novoTotal) {
-                                    System.out.println("Dados invalidos. Edicao cancelada.");
-                                }
-                                else {
-                                    nome[posicao] = novoNome;
-                                    plataforma[posicao] = novaPlataforma;
-                                    horas[posicao] = novasHoras;
-                                    totalConquistas[posicao] = novoTotal;
-                                    conquistasObtidas[posicao] = novasObtidas;
-                                    System.out.println("[OK] Jogo atualizado!");
-                                }
+                                nome[posicao] = novoNome;
+                                plataforma[posicao] = novaPlataforma;
+                                horas[posicao] = novasHoras;
+                                totalConquistas[posicao] = novoTotal;
+                                conquistasObtidas[posicao] = novasObtidas;
+                                System.out.println("[OK] Jogo atualizado!");
                             }
                         }
                         System.out.println("Digite (S) para continuar a editar lista de jogos ou (N) para sair: ");
