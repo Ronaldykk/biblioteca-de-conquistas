@@ -13,4 +13,4 @@
 5. **Estatísticas:** *(em desenvolvimento)*.
 
 Execução
-Precisa ter o Java (JDK) instalado na máquina:
+Precisa ter o Java (JDK) instalado na máquina
